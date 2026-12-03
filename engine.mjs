@@ -1,0 +1,1 @@
+export function grade(q,a){const amount=x=>/^[0-9]+$/.test(String(x))&&Number.isSafeInteger(Number(x))?Number(x):NaN;const parts={debit:a.debit===q.debit,credit:a.credit===q.credit,debitAmount:amount(a.debitAmount)===q.amount,creditAmount:amount(a.creditAmount)===q.amount};return {parts,correct:Object.values(parts).every(Boolean)}}
