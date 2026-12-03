@@ -3,3 +3,5 @@ export const mockNumbers=[["10個を単価100円、20個を単価130円で購入
 export const mockClosing={"rows":[["現金",100000,0],["売掛金",40000,0],["備品",50000,0],["仕入",60000,0],["支払家賃",12000,0],["資本金",0,150000],["買掛金",0,20000],["売上",0,92000]],"adjustments":[{"text":"期末商品10,000円。期首商品ゼロ。","debits":[["繰越商品",10000]],"credits":[["仕入",10000]]},{"text":"備品は期首取得、5年、残存価額ゼロ、定額法・間接法。","debits":[["減価償却費",10000]],"credits":[["備品減価償却累計額",10000]]},{"text":"家賃の翌期分3,000円。","debits":[["前払家賃",3000]],"credits":[["支払家賃",3000]]}]};
 export const mockFields=[["revenue","収益合計"],["expenses","費用合計"],["profit","当期純利益"],["assets","資産合計"],["liabilities","負債合計"],["equity","純資産合計"]];
 export function scoreMock(j,n,c){const first=j.filter(Boolean).length*3,second=n.filter(Boolean).length*3,third=c.filter(Boolean).length*5;return{first,second,third,total:first+second+third}}
+
+export function scoreYear(j,n,c,year){const weights=year==='2027'?[45,25,30]:[45,20,35];const part=(a,w)=>a.length?Math.round(a.filter(Boolean).length/a.length*w):0;const first=part(j,weights[0]),second=part(n,weights[1]),third=part(c,weights[2]);return{first,second,third,total:first+second+third,weights}}
