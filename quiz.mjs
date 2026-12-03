@@ -2,3 +2,6 @@ export const quizzes=[{"id":"u01","lesson":"l01","text":"現金が借入で増�
 export function gradeQuiz(q,i){return Number.isInteger(i)&&i>=0&&i<q.options.length&&i===q.answer}
 export function inYear(lesson,year){if(year==='all')return true;if(lesson==='l28')return year==='2026';if(['l43','l44','l45'].includes(lesson))return year==='2027';return true}
 export function learningStats(lessons,quizzes,questions,state,year){const ls=lessons.filter(l=>inYear(l.id,year)),ids=new Set(ls.map(l=>l.id)),qs=quizzes.filter(q=>ids.has(q.lesson)),ps=questions.filter(q=>ids.has(q.lesson)),latest=new Map();for(const a of state.attempts){const prev=latest.get(a.id);if(!prev||Date.parse(a.at)>=Date.parse(prev.at))latest.set(a.id,a)}const metric=items=>({total:items.length,tried:items.filter(q=>latest.has(q.id)).length,correct:items.filter(q=>latest.get(q.id)?.correct===true).length});return{total:ls.length,read:ls.filter(l=>state.read.includes(l.id)).length,quiz:metric(qs),practice:metric(ps),latest}}
+
+import{advancedQuizzes}from'./lesson-details.mjs';
+quizzes.push(...advancedQuizzes);
