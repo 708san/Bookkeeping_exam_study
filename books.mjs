@@ -2,3 +2,6 @@ export const bookCases=[{"id":"b01","title":"現金出納帳","intro":"期首現
 export function bookGrade(c,raw){if(raw.length!==c.answers.length)throw Error("answer length");return raw.map((v,i)=>/^\d+$/.test(String(v))&&Number.isSafeInteger(Number(v))&&Number(v)===c.answers[i])}
 
 bookCases.push({"id":"b05","title":"当座預金出納帳","intro":"当座預金だけを集計する。普通預金の入金は対象外。","headers":["取引","入金","出金","残高"],"rows":[["期首",0,0,60000],["売掛金回収",25000,0,null],["買掛金支払",0,18000,null],["普通預金への入金（別口座）",0,0,null]],"answers":[85000,67000,67000],"why":"当座預金だけの入出金を集計する。"});
+
+import{advancedBooks}from'./advanced-books.mjs';
+bookCases.push(...advancedBooks);
