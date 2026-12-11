@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium,webkit,devices} from 'playwright';
+import {questions,lessons} from '../content.mjs';
+import {classificationCards} from '../classification.mjs';
+import {DRAFT_KEY} from '../mock-draft.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)).replace(/[\\/]$/,'');
+const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html',p=resolve(root,rel);if(!p.startsWith(root+sep))throw Error('path');const buf=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(buf)}catch{res.writeHead(404);res.end('not found')}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:'+server.address().port+'/';
+const progressKey='bookkeeping-study-v1';
+try{
+ for(const [name,type,options]of [['chromium',chromium,{viewport:{width:1280,height:800}}],['webkit-mobile',webkit,devices['iPhone 13']]]){
+  const browser=await type.launch({headless:true});
+  try{
+   const context=await browser.newContext(options),page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(String(e)));
+   page.on('dialog',d=>d.accept());
+   const nav=view=>page.locator('nav [data-view="'+view+'"]').click();
+   const btn=name=>page.getByRole('button',{name,exact:true});
+   const heading=async name=>{await page.getByRole('heading',{name,exact:true}).waitFor()};
+   const storage=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
+   const noOverflow=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' horizontal overflow '+label);
+   await page.goto(url);await heading('今日の学習');await noOverflow('home');
+   await nav('learn');await btn(lessons[0].title).click();await heading(lessons[0].title);
+   await page.getByText('解答と考え方を表示',{exact:true}).click();
+   assert.equal(await page.locator('details[open]').count(),1);
+   await btn('読了として記録').click();assert.ok((await storage()).read.includes(lessons[0].id));
+   await nav('practice');const q=questions[0];await page.getByLabel('問題を選ぶ').selectOption(q.id);
+   await btn('採点する').click();await heading('不正解');assert.ok((await storage()).attempts.some(a=>a.id===q.id&&a.diagnosis.includes('missing')));
+   await btn('この問題を解き直す').click();
+   for(const [side,rows]of [['debit',q.debits],['credit',q.credits]])for(const [i,[a,n]]of rows.entries()){await page.locator('select[name="'+side+i+'"]').selectOption({label:a});await page.locator('input[name="'+side+'Amount'+i+'"]').fill(String(n))}
+   await btn('採点する').click();await heading('正解');await noOverflow('practice');
+   assert.equal((await storage()).attempts.filter(a=>a.id===q.id).at(-1).correct,true);
+   await nav('classify');await heading('勘定科目トレーニング');const c=classificationCards.find(c=>!c.options);await page.getByLabel('問題を選ぶ').selectOption(c.id);await page.getByLabel('性質',{exact:true}).selectOption(c.category);await page.getByLabel('増加側',{exact:true}).selectOption(c.side);await btn('採点する').click();await heading('正解');
+   assert.ok((await storage()).attempts.some(a=>a.id===c.id&&a.correct));
+   await nav('ledger');await heading('帳簿・試算表演習');await btn('補助簿の入力演習').click();await page.locator('main table').first().waitFor();await noOverflow('books');
+   await nav('closing');await heading('決算・財務諸表');await btn('8桁精算表の入力演習').click();await page.locator('main table').first().waitFor();await noOverflow('worksheet');
+   await nav('mock');await page.getByLabel('受験年度').selectOption('2027');await page.getByLabel('問題セット').selectOption('3');await btn('開始').click();const field=page.locator('input[name="j0debits0n"]');await field.fill('12345');await field.dispatchEvent('change');
+   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),DRAFT_KEY);assert.equal(saved.answers.j0debits0n,'12345');
+   await page.reload();await nav('mock');await btn('途中から再開').click();assert.equal(await field.inputValue(),'12345');
+   await nav('progress');await heading('学習記録');assert.ok((await storage()).read.includes(lessons[0].id));await noOverflow('progress');
+   assert.deepEqual(errors,[],name+' page errors');await context.close();console.log('PASS '+name);
+  }finally{await browser.close()}
+ }
+}finally{await new Promise(r=>server.close(r))}

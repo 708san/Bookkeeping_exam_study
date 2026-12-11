@@ -1,5 +1,5 @@
 # 簿記 Study Lab
-日商簿記3級の初学者向け学習アプリ。開発版0.25。合格水準未達。
+日商簿記3級の初学者向け学習アプリ。開発版0.26。合格水準未達。
 公開予定: https://708san.github.io/Bookkeeping_exam_study/
 Settings → Pages → Deploy from a branch → main / (root) → Save.
 iPhone: Safariで開き、共有 → ホーム画面に追加。
@@ -37,3 +37,5 @@ iPhone: Safariで開き、共有 → ホーム画面に追加。
 科目練習：既存仕訳選択科目のうち75科目（現金過不足・損益を除く）の性質と増加側、取引からの科目選択18問。年度・未解答・最新誤答フィルタ、学習記録・関連単元対応。
 
 仕訳の誤答を入力形式・科目重複・借貸の向き・金額・不足科目・不要科目・貸借不一致に分類。詳細を端末内記録に保存し、最新誤答を種類別に復習可能。旧記録は詳細未記録として扱う。
+
+品質保証: node --test qa/*.test.mjs。ブラウザ試験は Playwright 1.56.1（テスト専用）をインストールし、npx playwright install chromium webkit の後 node qa/browser-smoke.mjs。GitHub Actions の Bookkeeping QA で実行予定。WebKitのiPhoneエミュレーションは実機検証ではない。
