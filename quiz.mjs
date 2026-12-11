@@ -5,3 +5,6 @@ export function learningStats(lessons,quizzes,questions,state,year){const ls=les
 
 import{advancedQuizzes}from'./lesson-details.mjs';
 quizzes.push(...advancedQuizzes);
+
+const clarifiedPrompts={"u92":"10月1日に120,000円を年利4%で借りた。利息は翌年9月末支払、12月末決算、月割、利息未記帳。当期の未払利息はいくら？","u93":"10月1日に6か月分の家賃48,000円を受け取り、全額を受取家賃として記帳した。12月末決算。整理後の受取家賃残高は？","u95":"切手5,000円を通信費に計上した。期末の未使用額は1,800円、他の通信費はない。整理後の通信費は？","u96":"カード売上50,000円、手数料2%を販売時に計上済み。後日差引額が普通預金に入金された。入金時の借方は？","u97":"配当20,000円と利益準備金2,000円の積立を決議した。決議による純資産全体の減少額は？"};
+for(const q of quizzes)if(clarifiedPrompts[q.id])q.text=clarifiedPrompts[q.id];
