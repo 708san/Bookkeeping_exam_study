@@ -7,7 +7,8 @@ import {chromium,webkit,devices} from 'playwright';
 import {questions,lessons} from '../content.mjs';
 import {classificationCards} from '../classification.mjs';
 import {bookCases} from '../books.mjs';
-import {closingCases} from '../closing.mjs';
+import {closingCases,close} from '../closing.mjs';
+import {statementRows} from '../advanced-books.mjs';
 import {worksheet} from '../worksheet.mjs';
 import {DRAFT_KEY} from '../mock-draft.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)).replace(/[\\/]$/,'');
@@ -43,7 +44,7 @@ try{
    assert.ok((await storage()).attempts.some(a=>a.id===c.id&&a.correct));
    await nav('ledger');await heading('帳簿・試算表演習');await btn('補助簿の入力演習').click();await btn(bookCases[0].title).click();await page.locator('main table').first().waitFor();await noOverflow('books');const bi=page.locator('main table input');for(const [i,n]of bookCases[0].answers.entries())await bi.nth(i).fill(String(n));await btn('採点').click();assert.ok((await storage()).attempts.some(a=>a.id===bookCases[0].id&&a.correct));
    await nav('closing');await heading('決算・財務諸表');await btn('8桁精算表の入力演習').click();await btn(closingCases[0].title).click();await page.locator('main table').first().waitFor();await noOverflow('worksheet');const w=worksheet(closingCases[0]),wi=page.locator('main table input'),values=[...w.rows,{...w.total}].flatMap(row=>w.keys.slice(2).map(k=>row[k]));assert.equal(await wi.count(),values.length);for(const [i,n]of values.entries())if(n!==0)await wi.nth(i).fill(String(n));await btn('採点').click();assert.ok((await storage()).attempts.some(a=>a.id==='w'+closingCases[0].id.slice(1)&&a.correct));
-   await nav('mock');await page.getByLabel('受験年度').selectOption('2027');await page.getByLabel('問題セット').selectOption('3');await btn('開始').click();const field=page.locator('input[name="j0debits0n"]');await field.fill('12345');await field.dispatchEvent('change');
+   await nav('closing');await btn('勘定式財務諸表の入力演習').click();const complex=closingCases.find(c=>c.id==='d03');await btn(complex.title).click();const statement=statementRows(close(complex));const deficit=page.getByLabel('貸方 繰越利益剰余金（決算後）',{exact:true});await deficit.fill('-5600');assert.equal(await deficit.inputValue(),'-5600');await noOverflow('complex statements');await nav('mock');await page.getByLabel('受験年度').selectOption('2027');await page.getByLabel('問題セット').selectOption('3');await btn('開始').click();const field=page.locator('input[name="j0debits0n"]');await field.fill('12345');await field.dispatchEvent('change');
    const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),DRAFT_KEY);assert.equal(saved.answers.j0debits0n,'12345');
    await page.reload();await nav('mock');await btn('途中から再開').click();assert.equal(await field.inputValue(),'12345');
    await nav('progress');await heading('学習記録');assert.ok((await storage()).read.includes(lessons[0].id));await noOverflow('progress');

@@ -1,9 +1,9 @@
 # 簿記 Study Lab
-日商簿記3級の初学者向け学習アプリ。開発版0.26。合格水準未達。
+日商簿記3級の初学者向け学習アプリ。開発版0.27。合格水準未達。
 公開予定: https://708san.github.io/Bookkeeping_exam_study/
 Settings → Pages → Deploy from a branch → main / (root) → Save.
 iPhone: Safariで開き、共有 → ホーム画面に追加。
-教材70単元・理解度確認140問・仕訳120問（基礎58・応用62）・補助簿等11件・勘定式財務諸表2件・8桁精算表2件・帳簿演習2件・決算演習2件、端末内記録、誤答復習、バックアップ出力。バックアップ統合復元あり。総合模試4回（第2回は年度別仕訳3問差替）（60分・年度別大問配点、小問配点・形式未照合）。
+教材70単元・理解度確認140問・仕訳120問（基礎58・応用62）・補助簿等11件・勘定式財務諸表3件・8桁精算表3件・帳簿演習2件・決算演習3件、端末内記録、誤答復習、バックアップ出力。バックアップ統合復元あり。総合模試4回（第2回は年度別仕訳3問差替）（60分・年度別大問配点、小問配点・形式未照合）。
 開発再開: AGENTS.md と STATUS.md。テスト: node --test qa/*.test.mjs。
 
 ホームで年度選択（年度限定7単元・手形記入帳を切替）。進捗は読了・理解度確認・仕訳の挑戦と最新正解を分離。
@@ -38,4 +38,6 @@ iPhone: Safariで開き、共有 → ホーム画面に追加。
 
 仕訳の誤答を入力形式・科目重複・借貸の向き・金額・不足科目・不要科目・貸借不一致に分類。詳細を端末内記録に保存し、最新誤答を種類別に復習可能。旧記録は詳細未記録として扱う。
 
-品質保証: node --test qa/*.test.mjs。ブラウザ試験は Playwright 1.56.1（テスト専用）をインストールし、npx playwright install chromium webkit の後 node qa/browser-smoke.mjs。GitHub Actions の Bookkeeping QA で実行予定。WebKitのiPhoneエミュレーションは実機検証ではない。
+品質保証: node --test qa/*.test.mjs。ブラウザ試験は Playwright 1.56.1（テスト専用）をインストールし、npx playwright install chromium webkit の後 node qa/browser-smoke.mjs。GitHub Actions の Bookkeeping QA で自動実行。WebKitのiPhoneエミュレーションは実機検証ではない。
+
+総合決算d03/w03/f03を追加（9整理事項、4経過勘定、借越、引当戻入、純損失・利益剰余金欠損）。整理後残高試算表は科目別左右入力表へ変更。決算後利益剰余金を単一行に集約。
