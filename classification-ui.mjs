@@ -4,7 +4,7 @@ export function mountClassification(main,getState,year,onRecord,onLesson,initial
  let mode='all',status='all',id=initialId||'';
  function render(){main.replaceChildren();const s=el(main,'section');el(s,'h2','勘定科目トレーニング');el(s,'p','科目の意味と増加側を結び付け、似た科目を取引の発生原因から選びます。資産の控除項目は負債と区別します。現金過不足・損益は残高が状況で変わるため分類問題の対象外です。');
  const stat=classificationStats(classificationCards,getState(),year);el(s,'p','挑戦 '+stat.tried+'/'+stat.total+'・最新正解 '+stat.correct+'/'+stat.total);
- function select(parent,label,opts,value,onChange){const lab=el(parent,'label',label),x=el(lab,'select');for(const [v,t]of opts){const o=el(x,'option',t);o.value=v}x.value=value;if(onChange)x.onchange=()=>onChange(x.value);return x}
+ function select(parent,label,opts,value,onChange){const lab=el(parent,'label',label),x=el(lab,'select');x.setAttribute('aria-label',label);for(const [v,t]of opts){const o=el(x,'option',t);o.value=v}x.value=value;if(onChange)x.onchange=()=>onChange(x.value);return x}
  select(s,'練習内容',[['all','すべて'],['account','科目の性質・増加側'],['choice','取引から科目を選ぶ']],mode,v=>{mode=v;id='';render()});
  select(s,'解答状況',[['all','すべて'],['untried','未解答'],['wrong','最新誤答']],status,v=>{status=v;id='';render()});
  const pool=classificationPool(classificationCards,getState(),year,mode,status);if(!pool.length){el(s,'p','該当する問題はありません。条件を変えてください。');return}
