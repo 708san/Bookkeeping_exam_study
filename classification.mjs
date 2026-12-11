@@ -823,6 +823,208 @@ export const choiceCards=[
 // Fixed mixed order; IDs and recorded attempts do not depend on position.
 // Deterministic Fisher-Yates with a fixed seed, without mutating the source lists.
 function mixedOrder(cards){const out=cards.slice();let seed=24719;for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
+accountCards.push(...[
+  {
+    "id": "k094",
+    "account": "定期預金",
+    "lesson": "l06",
+    "category": "資産",
+    "side": "借方",
+    "why": "満期を定めて銀行に預けた資金"
+  },
+  {
+    "id": "k095",
+    "account": "従業員貸付金",
+    "lesson": "l10",
+    "category": "資産",
+    "side": "借方",
+    "why": "従業員に貸した元本の返還請求権"
+  },
+  {
+    "id": "k096",
+    "account": "役員貸付金",
+    "lesson": "l10",
+    "category": "資産",
+    "side": "借方",
+    "why": "役員に貸した元本の返還請求権"
+  },
+  {
+    "id": "k097",
+    "account": "従業員立替金",
+    "lesson": "l12",
+    "category": "資産",
+    "side": "借方",
+    "why": "従業員本人負担額を会社が立て替えた場合の回収権"
+  },
+  {
+    "id": "k098",
+    "account": "前払保険料",
+    "lesson": "l19",
+    "category": "資産",
+    "side": "借方",
+    "why": "翌期に対応する支払済み保険料"
+  },
+  {
+    "id": "k099",
+    "account": "未収家賃",
+    "lesson": "l34",
+    "category": "資産",
+    "side": "借方",
+    "why": "当期に発生済みでまだ受け取っていない家賃"
+  },
+  {
+    "id": "k100",
+    "account": "建物",
+    "lesson": "l13",
+    "category": "資産",
+    "side": "借方",
+    "why": "自社事業で継続使用する建物の取得原価"
+  },
+  {
+    "id": "k101",
+    "account": "建物減価償却累計額",
+    "lesson": "l13",
+    "category": "資産の控除項目",
+    "side": "貸方",
+    "why": "建物取得原価から控除する累積償却額"
+  },
+  {
+    "id": "k102",
+    "account": "車両運搬具",
+    "lesson": "l13",
+    "category": "資産",
+    "side": "借方",
+    "why": "事業に用いる車両の取得原価"
+  },
+  {
+    "id": "k103",
+    "account": "車両運搬具減価償却累計額",
+    "lesson": "l49",
+    "category": "資産の控除項目",
+    "side": "貸方",
+    "why": "車両取得原価から控除する累積償却額"
+  },
+  {
+    "id": "k104",
+    "account": "土地",
+    "lesson": "l13",
+    "category": "資産",
+    "side": "借方",
+    "why": "事業用土地の取得原価"
+  },
+  {
+    "id": "k105",
+    "account": "役員借入金",
+    "lesson": "l10",
+    "category": "負債",
+    "side": "貸方",
+    "why": "役員から借りた元本の返済義務"
+  },
+  {
+    "id": "k106",
+    "account": "預り金",
+    "lesson": "l12",
+    "category": "負債",
+    "side": "貸方",
+    "why": "他人から一時的に預かり返還・納付すべき金額"
+  },
+  {
+    "id": "k107",
+    "account": "従業員預り金",
+    "lesson": "l30",
+    "category": "負債",
+    "side": "貸方",
+    "why": "従業員から一時的に預かった金額の返還・納付義務"
+  },
+  {
+    "id": "k108",
+    "account": "住民税預り金",
+    "lesson": "l30",
+    "category": "負債",
+    "side": "貸方",
+    "why": "給与から控除し納付すべき住民税"
+  },
+  {
+    "id": "k109",
+    "account": "前受地代",
+    "lesson": "l35",
+    "category": "負債",
+    "side": "貸方",
+    "why": "翌期の土地賃貸に対応する受取済み収益"
+  },
+  {
+    "id": "k110",
+    "account": "前受手数料",
+    "lesson": "l35",
+    "category": "負債",
+    "side": "貸方",
+    "why": "翌期に提供するサービスに対応する受取済み手数料"
+  },
+  {
+    "id": "k111",
+    "account": "発送費",
+    "lesson": "l08",
+    "category": "費用",
+    "side": "借方",
+    "why": "販売した商品の自社負担の発送費用"
+  },
+  {
+    "id": "k112",
+    "account": "広告宣伝費",
+    "lesson": "l70",
+    "category": "費用",
+    "side": "借方",
+    "why": "商品や事業を宣伝するための費用"
+  },
+  {
+    "id": "k113",
+    "account": "保険料",
+    "lesson": "l70",
+    "category": "費用",
+    "side": "借方",
+    "why": "当期の保険サービスの対価"
+  },
+  {
+    "id": "k114",
+    "account": "修繕費",
+    "lesson": "l70",
+    "category": "費用",
+    "side": "借方",
+    "why": "資産の通常の維持・原状回復に要する費用"
+  },
+  {
+    "id": "k115",
+    "account": "雑損",
+    "lesson": "l05",
+    "category": "費用",
+    "side": "借方",
+    "why": "決算で原因が判明しない現金不足等の損失"
+  },
+  {
+    "id": "k116",
+    "account": "保管費",
+    "lesson": "l70",
+    "category": "費用",
+    "side": "借方",
+    "why": "商品の保管サービスにかかる費用"
+  },
+  {
+    "id": "k117",
+    "account": "諸会費",
+    "lesson": "l70",
+    "category": "費用",
+    "side": "借方",
+    "why": "業界団体等に支払う会費"
+  },
+  {
+    "id": "k118",
+    "account": "未払給料",
+    "lesson": "l34",
+    "category": "負債",
+    "side": "貸方",
+    "why": "当期発生済みで未払いの給与"
+  }
+]);
 export const classificationCards=mixedOrder([...accountCards,...choiceCards]);
 export function classificationGrade(q,answer){if(!q||!answer)return{correct:false};if(q.options){const correct=q.options.includes(answer.account)&&answer.account===q.answer;return{correct,account:correct}}const category=categories.includes(answer.category)&&answer.category===q.category,side=['借方','貸方'].includes(answer.side)&&answer.side===q.side;return{correct:category&&side,category,side}}
 export function classificationStats(cards,state,year='all'){const eligible=cards.filter(q=>inYear(q.lesson,year)),latest=new Map();for(const a of state.attempts){const prev=latest.get(a.id);if(!prev||Date.parse(a.at)>=Date.parse(prev.at))latest.set(a.id,a)}return{total:eligible.length,tried:eligible.filter(q=>latest.has(q.id)).length,correct:eligible.filter(q=>latest.get(q.id)?.correct===true).length,latest}}
