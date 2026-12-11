@@ -50,3 +50,6 @@ questions.push(...[{"id":"q104","lesson":"l65","text":"入金伝票に相手科�
 for(const q of questions)for(const [a]of [...q.debits,...q.credits])if(!accounts.includes(a))accounts.push(a);
 // 紙小切手の詳説を年度限定単元へ移動する。
 lessons.find(l=>l.id==='l05').paragraphs[0]='簿記上の現金は紙幣・硬貨など、直ちに支払いに使える金銭を指す。2026年度の紙小切手の扱いは専用単元で学ぶ。';
+
+import{revisions}from'./lesson-revisions.mjs';
+for(const l of lessons){const r=revisions[l.id];if(r){l.sections=r.sections;l.paragraphs=r.sections.map(x=>x[1]);l.example=r.summary;l.pitfall=r.error}}

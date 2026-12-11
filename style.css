@@ -12,3 +12,5 @@ nav{flex-wrap:wrap}nav button{flex:1 1 22%;min-width:60px}form label{margin-top:
 .chapter-block{border-top:1px solid #d7e2de;margin-top:16px;padding-top:8px}.chapter-block button{display:block;width:100%;text-align:left;margin:6px 0}.chapter-block p{margin:6px 0}dt{font-weight:700;margin-top:8px}dd{margin:0 0 8px}button:disabled{opacity:.65;cursor:default}
 
 .mock-statement{min-width:620px}.mock-statement td:nth-child(2),.mock-statement td:nth-child(4){min-width:112px}.mock-statement input{width:100%;box-sizing:border-box}.mock-statement th{white-space:nowrap}
+
+.lesson-steps{padding-inline-start:1.6em}.lesson-steps li{margin:.55em 0;padding-left:.15em}main section>h4{font-size:16px;margin:1.25em 0 .35em;border-left:3px solid #174b42;padding-left:.55em}main section>h4+p{margin-top:.35em}
