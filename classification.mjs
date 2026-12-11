@@ -820,7 +820,10 @@ export const choiceCards=[
     "why": "他人振出小切手は現金扱い。自社振出・預入時とは区別する。"
   }
 ];
-export const classificationCards=[...accountCards,...choiceCards];
+// Fixed mixed order; IDs and recorded attempts do not depend on position.
+// Deterministic Fisher-Yates with a fixed seed, without mutating the source lists.
+function mixedOrder(cards){const out=cards.slice();let seed=24719;for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
+export const classificationCards=mixedOrder([...accountCards,...choiceCards]);
 export function classificationGrade(q,answer){if(!q||!answer)return{correct:false};if(q.options){const correct=q.options.includes(answer.account)&&answer.account===q.answer;return{correct,account:correct}}const category=categories.includes(answer.category)&&answer.category===q.category,side=['借方','貸方'].includes(answer.side)&&answer.side===q.side;return{correct:category&&side,category,side}}
 export function classificationStats(cards,state,year='all'){const eligible=cards.filter(q=>inYear(q.lesson,year)),latest=new Map();for(const a of state.attempts){const prev=latest.get(a.id);if(!prev||Date.parse(a.at)>=Date.parse(prev.at))latest.set(a.id,a)}return{total:eligible.length,tried:eligible.filter(q=>latest.has(q.id)).length,correct:eligible.filter(q=>latest.get(q.id)?.correct===true).length,latest}}
 export function classificationPool(cards,state,year='all',mode='all',status='all'){const {latest}=classificationStats(cards,state,year);return cards.filter(q=>inYear(q.lesson,year)&&(mode==='all'||(mode==='account'&&!q.options)||(mode==='choice'&&q.options))&&(status==='all'||(status==='untried'&&!latest.has(q.id))||(status==='wrong'&&latest.get(q.id)?.correct===false)))}
