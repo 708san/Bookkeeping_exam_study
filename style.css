@@ -14,3 +14,5 @@ nav{flex-wrap:wrap}nav button{flex:1 1 22%;min-width:60px}form label{margin-top:
 .mock-statement{min-width:620px}.mock-statement td:nth-child(2),.mock-statement td:nth-child(4){min-width:112px}.mock-statement input{width:100%;box-sizing:border-box}.mock-statement th{white-space:nowrap}
 
 .lesson-steps{padding-inline-start:1.6em}.lesson-steps li{margin:.55em 0;padding-left:.15em}main section>h4{font-size:16px;margin:1.25em 0 .35em;border-left:3px solid #174b42;padding-left:.55em}main section>h4+p{margin-top:.35em}
+
+.table-scroll td select{min-width:9em;max-width:15em;font-size:16px;min-height:44px}
