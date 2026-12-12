@@ -548,3 +548,6 @@ questions.push(...[
   }
 ]);
 for(const q of questions)for(const [a]of [...q.debits,...q.credits])if(!accounts.includes(a))accounts.push(a);
+
+import{sequenceLessons}from'./curriculum.mjs';
+lessons.splice(0,lessons.length,...sequenceLessons(lessons));

@@ -30,7 +30,7 @@ try{
    const storage=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
    const noOverflow=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' horizontal overflow '+label);
    await page.goto(url);await heading('今日の学習');await noOverflow('home');
-   await nav('learn');await btn(lessons[0].title).click();await heading(lessons[0].title);
+   await nav('learn');await btn(lessons[0].title).click();await heading(lessons[0].title);await heading('一つの会社を追ってみる');await page.locator('main table').first().waitFor();await noOverflow('guided textbook');
    await page.getByText('解答と考え方を表示',{exact:true}).click();
    assert.equal(await page.locator('details[open]').count(),1);
    await btn('読了として記録').click();assert.ok((await storage()).read.includes(lessons[0].id));
