@@ -524,7 +524,7 @@ export const accountCards=[
   {
     "id": "k066",
     "account": "売上原価",
-    "lesson": "l43",
+    "lesson": "l18",
     "category": "費用",
     "side": "借方",
     "why": "販売した商品の取得原価"

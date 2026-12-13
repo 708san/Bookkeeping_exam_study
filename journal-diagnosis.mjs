@@ -1,5 +1,5 @@
 import{grade}from'./engine.mjs';
-import{matchesName}from'./account-aliases.mjs';
+import{matchesQuestionName}from'./account-aliases.mjs';
 export const errorLabels={input:'入力漏れ・形式',duplicate:'科目の重複',side:'借方・貸方の向き',amount:'金額',missing:'必要科目の不足',extra:'不要な科目',balance:'貸借合計の不一致',unknown:'詳細未記録'};
 export const errorAdvice={input:'科目と正の整数の金額を一組で入力し、使わない行は両方空欄にします。',duplicate:'同じ側の同一科目は一行にまとめます。',side:'科目の性質を確認し、増加・減少に応じて記入側を決めます。',amount:'総額と内訳、計算条件をもう一度確認します。',missing:'取引によって変化した財産・義務・収益・費用を一つずつ列挙します。',extra:'今回の取引で本当に増減する科目か、過去の取引を二重計上していないか確認します。',balance:'借方と貸方の合計が一致するか、内訳に漏れがないか確認します。',unknown:'以前の解答には詳細が保存されていません。再挑戦で診断できます。'};
 const sides=['debit','credit'],other=s=>s==='debit'?'credit':'debit',label=s=>s==='debit'?'借方':'貸方';
@@ -18,7 +18,7 @@ export function diagnoseJournal(q,a){
  }}
  // Invalid/duplicated input prevents a reliable account comparison. Explain input first.
  if(!malformed&&!duplicate){
- const used=new Set(),matched=new Set(),matches=(e,x)=>matchesName(e.account,x.account,q.strictAccounts===true);
+ const used=new Set(),matched=new Set(),matches=(e,x)=>matchesQuestionName(q,e.account,x.account);
  // Prefer exact same-side amount, then same-side account, then opposite-side account.
  for(const phase of [0,1,2,3])for(const [i,e]of expected.entries()){
  if(matched.has(i))continue;
