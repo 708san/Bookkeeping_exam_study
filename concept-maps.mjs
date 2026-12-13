@@ -34,12 +34,12 @@ export const conceptMaps={
     "科目と左右が正しくても金額を検算する。"
   ],
   "l47": [
-    "元本8,000円と利息400円の返済",
-    "元本8,000",
+    "元本20,000円と利息1,000円の返済",
+    "元本20,000",
     "負債減少 → 借方",
-    "利息400",
+    "利息1,000",
     "費用発生 → 借方",
-    "現金8,400",
+    "現金21,000",
     "資産減少 → 貸方",
     "元本返済は財産と義務が同額減り、利息だけが利益を減らす。二つの性質を含む混合取引。",
     "返済総額を費用にしない。"
@@ -289,11 +289,11 @@ export const conceptMaps={
   "l60": [
     "過去実績を当期残高へ適用",
     "貸倒実績÷対象債権",
-    "9,000÷600,000＝1.5%",
-    "期末債権20万円",
+    "8,000÷400,000＝2%",
+    "期末債権15万円",
     "必要残高3,000",
-    "既存1,000",
-    "繰入2,000",
+    "既存5,000",
+    "戻入2,000",
     "過去の割合を当期の対象額に掛けて必要残高を推定し、既存額との差を記帳する。",
     "過去の貸倒実額をそのまま引当金にしない。"
   ],
@@ -309,13 +309,13 @@ export const conceptMaps={
     "事業用備品の後払いを買掛金にしない。"
   ],
   "l11": [
-    "商品7万2千円・手付2万円",
+    "商品6万円・手付1万5千円",
     "注文時",
-    "前払金20,000（買い手の資産）",
+    "前払金15,000（買い手の資産）",
     "引渡時",
-    "仕入72,000",
+    "仕入60,000",
     "残代金",
-    "買掛金52,000・前払金を消去",
+    "買掛金45,000・前払金を消去",
     "先に支払った額は引渡しを受ける権利。商品受領時に仕入総額へつなぐ。",
     "注文時点で仕入総額を記録しない。"
   ],
@@ -452,13 +452,13 @@ export const conceptMaps={
     "出資を収益にしない。"
   ],
   "l59": [
-    "新株50株を1株2,000円で発行",
+    "新株200株を1株1,500円で発行",
     "株式の発行",
-    "50株",
+    "200株",
     "払込額",
-    "50×2,000＝100,000",
+    "200×1,500＝300,000",
     "資本金",
-    "既存500,000→600,000",
+    "既存800,000→1,100,000",
     "全額資本金にする指定なら預金と資本金が増える。商品を売ったのではない。",
     "増資を売上や利益にしない。"
   ],
@@ -520,46 +520,46 @@ export const conceptMaps={
   "l51": [
     "現金出納帳で実際の現金を追う",
     "期首現金",
-    "30,000",
-    "現金売上12,000・家賃4,000",
-    "＋12,000−4,000",
+    "20,000",
+    "現金売上8,000・預金引出3,000・家賃4,000",
+    "＋8,000＋3,000−4,000",
     "期末残高",
-    "38,000",
+    "27,000",
     "現金が動いた行だけ収入・支出・残高を更新する。掛売上や銀行入金は対象外。",
     "売掛金の銀行回収を現金収入にしない。"
   ],
   "l52": [
     "A社とB社の債権を分ける",
     "A社",
-    "期首17,000＋売上25,000−回収9,000−返品3,000＝30,000",
+    "期首12,000＋売上18,000−回収10,000−返品2,000＝18,000",
     "B社",
-    "11,000",
+    "7,000",
     "売掛金総額",
-    "41,000",
+    "25,000",
     "取引先ごとの残高を足すと総勘定元帳の売掛金残高になる。",
     "総額が合っていても取引先の取り違えは残る。"
   ],
   "l53": [
     "売上帳は販売価格を記録",
-    "現金売上19,000",
-    "＋19,000",
-    "掛売上44,000・返品7,000",
-    "＋44,000−7,000",
+    "現金売上15,000",
+    "＋15,000",
+    "掛売上40,000・返品5,000",
+    "＋40,000−5,000",
     "純売上高",
-    "56,000",
+    "50,000",
     "現金・掛けを問わず商品売買を集計。代金回収は売買ではない。",
     "備品売却や売掛金回収を売上帳に入れない。"
   ],
   "l54": [
     "小口現金：支出と費目の合計",
     "定額",
-    "16,000",
-    "旅費2,300＋通信費700＋消耗品1,000",
-    "支出計4,000",
+    "12,000",
+    "旅費1,700＋通信費900＋消耗品400",
+    "支出計3,000",
     "残高・補給",
-    "12,000／補給4,000",
+    "9,000／補給3,000",
     "支出総額と費目別合計を一致させ、報告時に費目ごとに記帳する。",
-    "補給額を残高12,000と混同しない。"
+    "補給額を残高9,000と混同しない。"
   ],
   "l55": [
     "現金の有無で伝票を選ぶ",
@@ -574,34 +574,34 @@ export const conceptMaps={
   ],
   "l65": [
     "伝票を一日の借貸合計にする",
-    "入金18,000・出金4,000",
-    "現金 借18,000／貸4,000",
-    "掛仕入25,000",
-    "仕入 借25,000／買掛金 貸25,000",
+    "入金12,000・出金8,000",
+    "現金 借12,000／貸8,000",
+    "掛売上20,000",
+    "売掛金 借20,000／売上 貸20,000",
     "日計表の合計",
-    "借貸各47,000",
+    "借貸各40,000",
     "科目ごとの借方・貸方を別々に足し、まとめて元帳へ転記する。",
-    "現金の差額14,000だけを記録しない。"
+    "現金の差額4,000だけを記録しない。"
   ],
   "l62": [
     "現金出納帳の締切り",
-    "期首22,000＋収入58,000",
-    "収入側80,000",
-    "支出47,000",
-    "次期繰越33,000",
+    "期首25,000＋収入60,000",
+    "収入側85,000",
+    "支出50,000",
+    "次期繰越35,000",
     "翌期首",
-    "前期繰越33,000",
+    "前期繰越35,000",
     "残高を反対側に書いて締め、次期の本来の側へ引き継ぐ。",
     "次期繰越は実際の支払ではない。"
   ],
   "l17": [
     "元帳の合計と残高を区別",
     "現金元帳",
-    "借方85,000／貸方20,000",
+    "借方70,000／貸方30,000",
     "合計試算表",
-    "85,000／20,000",
+    "70,000／30,000",
     "残高試算表",
-    "借方65,000だけ",
+    "借方40,000だけ",
     "合計は取引量、残高は左右の差。すべての科目を同じ方式で集計して検算する。",
     "貸借一致は記帳の完全性を保証しない。"
   ],
@@ -774,8 +774,8 @@ export const conceptMaps={
 const add=(p,t,v,cls)=>{const e=document.createElement(t);if(v!==undefined)e.textContent=v;if(cls)e.className=cls;p.append(e);return e};
 function segment(parent,label,value,total,cls){const e=add(parent,'div',undefined,'concept-segment '+cls);e.style.flexBasis=(value/total*100)+'%';e.setAttribute('aria-label',label+' '+value.toLocaleString('ja-JP')+'円');add(e,'span',label);add(e,'strong',(value/10000).toLocaleString('ja-JP')+'万');}
 function balancePicture(parent){const fig=add(parent,'div',undefined,'balance-picture');for(const [label,assets,debts] of [['出資後', [['現金',100000]],0],['借入後',[['現金',120000]],20000],['商品購入後',[['現金',80000],['商品',40000]],20000]]){const total=assets.reduce((n,x)=>n+x[1],0),row=add(fig,'div',undefined,'balance-stage');add(row,'h5',label);const a=add(row,'div',undefined,'balance-line');add(a,'span','資産','balance-label');const bar=add(a,'div',undefined,'balance-bar');for(const [name,n]of assets)segment(bar,name,n,120000,name==='商品'?'stock':'cash');const b=add(row,'div',undefined,'balance-line');add(b,'span','内訳','balance-label');const rhs=add(b,'div',undefined,'balance-bar');if(debts)segment(rhs,'負債',debts,120000,'debt');segment(rhs,'純資産',total-debts,120000,'equity');}add(fig,'p','上下の棒の長さが等しい。借入で負債も増え、購入では資産の内訳が変わるだけ。','concept-note');}
-function equationPicture(parent){const fig=add(parent,'div',undefined,'equation-picture');for(const [side,labels]of [['借方（左）',['資産の増加','費用の発生']],['貸方（右）',['負債の増加','純資産の増加','収益の発生']]]){const c=add(fig,'div',undefined,'equation-side');add(c,'h5',side);for(const l of labels)add(c,'div',l,'equation-chip');}add(parent,'p','左＝右。減少・取消は反対側に記録する。','concept-note');}
+function equationPicture(parent){add(parent,'p','資産＋費用 ＝ 負債＋純資産（当期損益前）＋収益','equation-formula');const fig=add(parent,'div',undefined,'equation-picture');for(const [side,labels]of [['借方（左）',['資産の増加','費用の発生']],['貸方（右）',['負債の増加','純資産の増加','収益の発生']]]){const c=add(fig,'div',undefined,'equation-side');add(c,'h5',side);for(const l of labels)add(c,'div',l,'equation-chip');}add(parent,'p','左＝右。減少・取消は反対側に記録する。','concept-note');}
 function timePicture(parent,id){const values=id==='l19'?['10〜12月｜15,000円','1〜9月｜45,000円',25]:['11〜12月｜20,000円','1〜3月｜30,000円',40];const line=add(parent,'div',undefined,'concept-timeline');const a=add(line,'div',values[0],'time-current');a.style.flexBasis=values[2]+'%';const b=add(line,'div',values[1],'time-next');b.style.flexBasis=(100-values[2])+'%';add(parent,'p','当期と翌期の境界：12月31日。金額はサービス期間に応じて分ける。','concept-note');}
 function inventoryPicture(parent,id){const fig=add(parent,'div',undefined,'inventory-picture');const label=id==='l07'?['売れた分 30,000円','残った分 10,000円',75]:['売れた分 27,600円','残った分 26,400円',27600/54000*100];const a=add(fig,'div',label[0],'inventory-sold');a.style.flexBasis=label[2]+'%';const b=add(fig,'div',label[1],'inventory-left');b.style.flexBasis=(100-label[2])+'%';}
 export function renderConcept(parent,id){const v=conceptMaps[id];if(!v)return;const fig=add(parent,'figure',undefined,'concept-map');fig.dataset.lesson=id;add(fig,'figcaption',v[0]);if(id==='l01')balancePicture(fig);else if(id==='l02')equationPicture(fig);else if(id==='l19'||id==='l35')timePicture(fig,id);else if(id==='l07'||id==='l18')inventoryPicture(fig,id);
-const flow=add(fig,'div',undefined,'concept-flow');const compare=['l02','l08','l12','l36','l50','l55','l66','l67'].includes(id);if(compare)flow.classList.add('concept-compare');for(let i=1;i<=5;i+=2){if(i>1&&!compare)add(flow,'span','→','concept-arrow').setAttribute('aria-hidden','true');const n=add(flow,'div',undefined,'concept-node');add(n,'span',v[i],'concept-label');add(n,'strong',v[i+1]);}const why=add(fig,'div',undefined,'concept-why');add(why,'strong','なぜ？');add(why,'p',v[7]);const caution=add(fig,'div',undefined,'concept-caution');add(caution,'strong','混同しない');add(caution,'p',v[8]);return fig;}
+const flow=add(fig,'div',undefined,'concept-flow');const compare=['l02','l04','l06','l07','l08','l12','l14','l15','l16','l17','l18','l30','l36','l39','l46','l50','l52','l55','l66','l67'].includes(id);if(compare)flow.classList.add('concept-compare');for(let i=1;i<=5;i+=2){if(i>1&&!compare)add(flow,'span','→','concept-arrow').setAttribute('aria-hidden','true');const n=add(flow,'div',undefined,'concept-node');add(n,'span',v[i],'concept-label');add(n,'strong',v[i+1]);}const why=add(fig,'div',undefined,'concept-why');add(why,'strong','なぜ？');add(why,'p',v[7]);const caution=add(fig,'div',undefined,'concept-caution');add(caution,'strong','混同しない');add(caution,'p',v[8]);return fig;}
