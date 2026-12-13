@@ -1,5 +1,5 @@
 # 簿記 Study Lab
-日商簿記3級の初学者向け学習アプリ。開発版0.41。合格水準未達。
+日商簿記3級の初学者向け学習アプリ。開発版0.42。合格水準未達。
 公開予定: https://708san.github.io/Bookkeeping_exam_study/
 Settings → Pages → Deploy from a branch → main / (root) → Save.
 iPhone: Safariで開き、共有 → ホーム画面に追加。
@@ -68,3 +68,5 @@ C2 v0.39：全70単元の導入改訂、単元固有の判断根拠と条件変�
 v0.40：全70単元を図解先行に変更。単元固有の図・理由・誤解、比例棒・左右図・時間軸、スマートフォンの縦フロー。詳細 qa/visual-first-v0.40.md。
 
 v0.41：全70単元に図解直後の短い理解確認を追加。誤答はその場で再考、正答理由を表示。既存記録は維持。詳細 qa/visual-check-v0.41.md。
+
+v0.42：27単元で途中計算・仕訳の段階表示。本文内で必要な部分を開いて追う。qa/worked-paths-v0.42.md。
